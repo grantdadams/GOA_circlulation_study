@@ -181,13 +181,13 @@ print(as.data.frame(skill_by_horizon))
 # 24 models on SSB and 20 of 24 on biomass. On recruitment only 7 of 24 do, and
 # six of those are cod.
 #
-# Cod's six are NOT a peel artefact, which an earlier version of this comment
-# claimed. Cod recruitment has sat at 0.32-0.68 of its mean level since 2017,
-# so any mean-reverting forecast overshoots, and the peel's last estimated
-# year-class sits closer to the truth than the mean does. That is a real result
-# about forecasting a declining stock, not a defect. Pinning M removes 84% of
-# cod's peel scale drift and leaves the short-horizon MASE WORSE, which is the
-# test that separates the two explanations.
+# Cod's six trace to its peels, by this route: under reference = "model" the
+# numerator is the peel's error in reproducing the PARENT's level, and cod's
+# level moves between peel and parent where the other stocks' does not. Cod
+# recruitment has also sat at 0.32-0.68 of its mean since 2017, so a
+# mean-reverting forecast overshoots regardless. Which of the two dominates is
+# NOT established: whether pinning M restores MASE < 1 has not been measured,
+# only the parameter drift has.
 #
 # Cod's peels do drift in scale, separately and for a known reason: cod is the
 # only one of the four estimating M, cor(log R0, log_M1) = 0.94 in the parent,
