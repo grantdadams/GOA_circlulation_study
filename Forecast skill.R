@@ -175,25 +175,37 @@ print(as.data.frame(skill_by_horizon))
 
 # By stock and submodel ----
 
-# READ THE COD ROWS WITH CARE. All six are MASE > 1, i.e. worse than holding
-# the terminal estimate flat, and that is a property of the cod PEELS rather
-# than of the DSEM. A cod peel re-estimates recruitment for the SAME years well
-# above the parent's level, and the gap grows with depth: R0 1.55x and mean R
-# 1.51x at a 3-year peel, 2.19x and 2.04x at 7 years, where NORK and ATF hold
-# R0, mean R and SSB within 11% at 7 years. The peel's forecast is then
-# constant across its projected years at that inflated level (1.33x the
-# parent's R0 at peel 3, 1.94x at peel 7). Uniform across all six cod submodels
-# and both projection rules, so it does not separate them; the cod AIC table in
-# the fitting script is unaffected.
+# READ MASE WITH CARE, AND NOT ONLY FOR COD.
+#
+# MASE > 1 is the norm here, not a cod anomaly: the median exceeds 1 for 18 of
+# 24 models on SSB and 20 of 24 on biomass. On recruitment only 7 of 24 do, and
+# six of those are cod.
+#
+# Cod's six are NOT a peel artefact, which an earlier version of this comment
+# claimed. Cod recruitment has sat at 0.32-0.68 of its mean level since 2017,
+# so any mean-reverting forecast overshoots, and the peel's last estimated
+# year-class sits closer to the truth than the mean does. That is a real result
+# about forecasting a declining stock, not a defect. Pinning M removes 84% of
+# cod's peel scale drift and leaves the short-horizon MASE WORSE, which is the
+# test that separates the two explanations.
+#
+# Cod's peels do drift in scale, separately and for a known reason: cod is the
+# only one of the four estimating M, cor(log R0, log_M1) = 0.94 in the parent,
+# and each peel slides up that ridge -- R0 1.55x the parent at a 3-year peel,
+# 2.19x at 7 years. Pollock (307 free parameters, more than cod) holds to
+# 1.03x/0.90x, so it is not model size. It is the R0-M confound, not imprecise
+# R0: NORK's R0 is LESS precisely determined than cod's and NORK is stable.
+#
+# Two limits on what any of these numbers can show. `reference = "model"`
+# scores each peel against its own parent, so this measures self-consistency
+# rather than accuracy -- and for ATF and NORK the scored reference is nearly
+# constant (CV 0.07 and 0.13, against cod 0.39 and pollock 0.77), so their good
+# MASE partly reflects an easy target. The MASE denominator also varies 12-160x
+# across ATF submodels, which is why its ranking does not track raw forecast
+# error. `reference = "observed"` is available for all four stocks (none uses
+# analytical catchability) and is the only variant not scored against the model
+# itself.
 
-
-# Read this table, not the pooled one. The two rules differ in LEVEL as well as
-# in information -- the model rule projects at predicted recruitment, the mean
-# rule at the arithmetic mean of realised recruitment -- and that gap is shared
-# by every submodel of a stock, so it dominates a pooled ratio. The `iid`
-# submodel carries no covariate path, so it is the null: only a submodel that
-# beats IT is gaining anything from its covariates. `mase` and `rmsse` are each
-# submodel's own scaled scores and do not share the level confound.
 skill_by_submodel <- skill_cmp %>%
   filter(Object == "R") %>%
   group_by(stock, submodel) %>%

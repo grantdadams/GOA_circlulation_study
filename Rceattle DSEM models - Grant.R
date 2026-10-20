@@ -112,7 +112,10 @@ save(atf_sem_hab, file = "Models/atf_sem_hab.Rdata")
 
 
 # * Northern rockfish ----
-# - Estimate M with lognormal prior (urm: mean_M = 0.06, cv_M = 0.05).
+# - M is FIXED (M1_model = 0). An earlier version estimated it with a lognormal
+#   prior (mean_M = 0.06, cv_M = 0.05); the call below does not. Worth knowing:
+#   estimating M is the one thing that separates cod from the other three here,
+#   and it is why cod's retrospective peels drift in scale.
 fit_nork <- function(sem) {
   model <- Rceattle::fit_mod(data_list = nrdata,
                              estimateMode = 0, # Estimate
