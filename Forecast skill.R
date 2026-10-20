@@ -31,8 +31,7 @@ skill_peels <- 3:7
 # Models fitted with phase = FALSE. retrospective() defaults to TRUE and a fit
 # does not record what it used, so without this a peel is phased when its parent
 # was not. Keep in step with the fitting script.
-unphased <- c(paste("Pcod", c("iid", "direct", "full", "tran", "prey", "hab")),
-              "NORK prey")
+unphased <- paste("Pcod", c("iid", "direct", "full", "tran", "prey", "hab"))
 
 
 # The fitted models ----
@@ -178,12 +177,14 @@ print(as.data.frame(skill_by_horizon))
 
 # READ THE COD ROWS WITH CARE. All six are MASE > 1, i.e. worse than holding
 # the terminal estimate flat, and that is a property of the cod PEELS rather
-# than of the DSEM: the peel's recruitment forecast is constant to the decimal
-# at 1.33x the parent's R0, and a 7-year peel re-estimates recruitment for the
-# SAME years at about twice the parent's level, where the other three stocks
-# reproduce their parent to within 8-13%. It is uniform across all six cod
-# submodels and both projection rules, so it does not separate them. The cod
-# AIC table in the fitting script is unaffected.
+# than of the DSEM. A cod peel re-estimates recruitment for the SAME years well
+# above the parent's level, and the gap grows with depth: R0 1.55x and mean R
+# 1.51x at a 3-year peel, 2.19x and 2.04x at 7 years, where NORK and ATF hold
+# R0, mean R and SSB within 11% at 7 years. The peel's forecast is then
+# constant across its projected years at that inflated level (1.33x the
+# parent's R0 at peel 3, 1.94x at peel 7). Uniform across all six cod submodels
+# and both projection rules, so it does not separate them; the cod AIC table in
+# the fitting script is unaffected.
 
 
 # Read this table, not the pooled one. The two rules differ in LEVEL as well as
