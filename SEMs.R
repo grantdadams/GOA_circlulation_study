@@ -473,6 +473,8 @@ pollocksem_hab = "
 "
 
 # Pcod ----
+# Cod recruits are age 0, so a lag of 0 links them to conditions in the spring
+# they were spawned. Pollock and ATF recruits are age 1, so their lag is 1.
 # * IID sem ----
 pcodiidsem = "
   # source                  link  target,                    lag param_name        start
@@ -502,8 +504,8 @@ pcoddirectsem = "
   Copepods_small_spring   ->  Copepods_small_spring,    1,  Copepods_small_spring_AR1,    0
 
   # --- Recruitment ---
-  NGAOr_spring             ->  recdevs1,                 1,  NGAOr_to_R,        0
-  GOADIr_spring            ->  recdevs1,                 1,  GOADIr_to_R,       0
+  NGAOr_spring             ->  recdevs1,                 0,  NGAOr_to_R,        0
+  GOADIr_spring            ->  recdevs1,                 0,  GOADIr_to_R,       0
 
   # --- Recruitment variance ---
   recdevs1 <-> recdevs1,                                0,  sigmaR1,          1
@@ -537,12 +539,12 @@ pcodsem = "
   Upwelling_WGOA_spring   ->  BottomTemp_WGOA_winter,   0,  Up_to_BT,         0
 
   # --- Recruitment ---
-  SST_WGOA_spring         ->  recdevs1,                 1,  SST_to_R,         0
-  BottomTemp_WGOA_winter  ->  recdevs1,                 1,  BT_to_R,          0
-  Copepods_small_spring   ->  recdevs1,                 1,  Cop_to_R,         0
-  Upwelling_WGOA_spring   ->  recdevs1,                 1,  Up_to_R,          0
-  NGAOr_spring             ->  recdevs1,                 1,  NGAOr_to_R,        0
-  GOADIr_spring            ->  recdevs1,                 1,  GOADIr_to_R,       0
+  SST_WGOA_spring         ->  recdevs1,                 0,  SST_to_R,         0
+  BottomTemp_WGOA_winter  ->  recdevs1,                 0,  BT_to_R,          0
+  Copepods_small_spring   ->  recdevs1,                 0,  Cop_to_R,         0
+  Upwelling_WGOA_spring   ->  recdevs1,                 0,  Up_to_R,          0
+  NGAOr_spring             ->  recdevs1,                 0,  NGAOr_to_R,        0
+  GOADIr_spring            ->  recdevs1,                 0,  GOADIr_to_R,       0
 
   # --- Recruitment variance ---
   recdevs1 <-> recdevs1,                                0,  sigmaR1,          1
@@ -567,7 +569,7 @@ pcodsem_tran = "
   NGAOr_spring             ->  Upwelling_WGOA_spring,    0,  NGAOr_to_Up,       0
 
   # --- Recruitment ---
-  Upwelling_WGOA_spring   ->  recdevs1,                 1,  Up_to_R,          0
+  Upwelling_WGOA_spring   ->  recdevs1,                 0,  Up_to_R,          0
 
   # --- Recruitment variance ---
   recdevs1 <-> recdevs1,                                0,  sigmaR1,          1
@@ -596,7 +598,7 @@ pcodsem_prey = "
   SST_WGOA_spring         ->  Copepods_small_spring,    0,  SST_to_Cop,       0
 
   # --- Recruitment ---
-  Copepods_small_spring   ->  recdevs1,                 1,  Cop_to_R,         0
+  Copepods_small_spring   ->  recdevs1,                 0,  Cop_to_R,         0
 
   # --- Recruitment variance ---
   recdevs1 <-> recdevs1,                                0,  sigmaR1,          1
@@ -628,11 +630,11 @@ pcodsem_hab = "
   Upwelling_WGOA_spring   ->  BottomTemp_WGOA_winter,   0,  Up_to_BT,         0
 
   # --- Recruitment ---
-  SST_WGOA_spring         ->  recdevs1,                 1,  SST_to_R,         0
-  BottomTemp_WGOA_winter  ->  recdevs1,                 1,  BT_to_R,          0
-  Upwelling_WGOA_spring   ->  recdevs1,                 1,  Up_to_R,          0
-  NGAOr_spring             ->  recdevs1,                 1,  NGAOr_to_R,        0
-  GOADIr_spring            ->  recdevs1,                 1,  GOADIr_to_R,       0
+  SST_WGOA_spring         ->  recdevs1,                 0,  SST_to_R,         0
+  BottomTemp_WGOA_winter  ->  recdevs1,                 0,  BT_to_R,          0
+  Upwelling_WGOA_spring   ->  recdevs1,                 0,  Up_to_R,          0
+  NGAOr_spring             ->  recdevs1,                 0,  NGAOr_to_R,        0
+  GOADIr_spring            ->  recdevs1,                 0,  GOADIr_to_R,       0
 
   # --- Recruitment variance ---
   recdevs1 <-> recdevs1,                                0,  sigmaR1,          1

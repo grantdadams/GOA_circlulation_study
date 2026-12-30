@@ -71,6 +71,18 @@ pkdata$projyr <- pkdata$endyr
 # their SEM. Each fit_<species>() function holds those settings, so the calls
 # below show just which SEM goes into each model. Each fit is saved to Models/
 # so it can be reloaded later without refitting.
+#
+# The full, transport, prey, and habitat models are also fit without their links
+# to recruitment ("unlinked"). The covariate part of the SEM is the same, so the
+# difference in AIC shows whether the data support the links to recruitment. The
+# IID model is the unlinked version of the direct model.
+
+# Remove the paths into recruitment (->), but keep its variance (<->)
+unlink_recruitment <- function(sem) {
+  sem_lines <- strsplit(sem, "\n")[[1]]
+  is_link <- grepl("[^<]->\\s*recdevs", sem_lines)
+  paste(sem_lines[!is_link], collapse = "\n")
+}
 
 # * Arrowtooth ----
 fit_atf <- function(sem) {
@@ -84,7 +96,7 @@ fit_atf <- function(sem) {
                                sigmaR_prior_sd = 0.5
                              ),
                              msmMode = 0, # Single species mode
-                             initMode = 1,
+                             initMode = 2, # Estimate initial age structure
                              fit_control = fit_control(
                                verbose = 1,
                                phase = TRUE))
@@ -109,6 +121,19 @@ save(atf_sem_prey, file = "Models/atf_sem_prey.Rdata")
 
 atf_sem_hab <- fit_atf(atfsem_hab)
 save(atf_sem_hab, file = "Models/atf_sem_hab.Rdata")
+
+# - Without links to recruitment
+atf_full_unlinked <- fit_atf(unlink_recruitment(atfsem))
+save(atf_full_unlinked, file = "Models/atf_full_unlinked.Rdata")
+
+atf_tran_unlinked <- fit_atf(unlink_recruitment(atfsem_tran))
+save(atf_tran_unlinked, file = "Models/atf_tran_unlinked.Rdata")
+
+atf_prey_unlinked <- fit_atf(unlink_recruitment(atfsem_prey))
+save(atf_prey_unlinked, file = "Models/atf_prey_unlinked.Rdata")
+
+atf_hab_unlinked <- fit_atf(unlink_recruitment(atfsem_hab))
+save(atf_hab_unlinked, file = "Models/atf_hab_unlinked.Rdata")
 
 
 # * Northern rockfish ----
@@ -154,6 +179,19 @@ save(nork_sem_prey, file = "Models/nork_sem_prey.Rdata")
 nork_sem_hab <- fit_nork(norksem_hab)
 save(nork_sem_hab, file = "Models/nork_sem_hab.Rdata")
 
+# - Without links to recruitment
+nork_full_unlinked <- fit_nork(unlink_recruitment(norksem))
+save(nork_full_unlinked, file = "Models/nork_full_unlinked.Rdata")
+
+nork_tran_unlinked <- fit_nork(unlink_recruitment(norksem_tran))
+save(nork_tran_unlinked, file = "Models/nork_tran_unlinked.Rdata")
+
+nork_prey_unlinked <- fit_nork(unlink_recruitment(norksem_prey))
+save(nork_prey_unlinked, file = "Models/nork_prey_unlinked.Rdata")
+
+nork_hab_unlinked <- fit_nork(unlink_recruitment(norksem_hab))
+save(nork_hab_unlinked, file = "Models/nork_hab_unlinked.Rdata")
+
 
 # * Pollock ----
 fit_pk <- function(sem) {
@@ -162,7 +200,7 @@ fit_pk <- function(sem) {
                              random_rec = TRUE,
                              recFun = rec_dsem,
                              msmMode = 0, # Single species mode
-                             initMode = 1, # Unfished equilibrium with init_dev's turned off
+                             initMode = 2, # Estimate initial age structure
                              dsem = build_DSEM(
                                sem = sem,
                                family = "fixed",
@@ -192,6 +230,19 @@ save(pk_sem_prey, file = "Models/pk_sem_prey.Rdata")
 
 pk_sem_hab <- fit_pk(pollocksem_hab)
 save(pk_sem_hab, file = "Models/pk_sem_hab.Rdata")
+
+# - Without links to recruitment
+pk_full_unlinked <- fit_pk(unlink_recruitment(pollocksem))
+save(pk_full_unlinked, file = "Models/pk_full_unlinked.Rdata")
+
+pk_tran_unlinked <- fit_pk(unlink_recruitment(pollocksem_tran))
+save(pk_tran_unlinked, file = "Models/pk_tran_unlinked.Rdata")
+
+pk_prey_unlinked <- fit_pk(unlink_recruitment(pollocksem_prey))
+save(pk_prey_unlinked, file = "Models/pk_prey_unlinked.Rdata")
+
+pk_hab_unlinked <- fit_pk(unlink_recruitment(pollocksem_hab))
+save(pk_hab_unlinked, file = "Models/pk_hab_unlinked.Rdata")
 
 
 # * Pcod ----
@@ -290,6 +341,19 @@ save(cod_sem_prey, file = "Models/cod_sem_prey.Rdata")
 cod_sem_hab <- fit_cod(pcodsem_hab)
 save(cod_sem_hab, file = "Models/cod_sem_hab.Rdata")
 
+# - Without links to recruitment
+cod_full_unlinked <- fit_cod(unlink_recruitment(pcodsem))
+save(cod_full_unlinked, file = "Models/cod_full_unlinked.Rdata")
+
+cod_tran_unlinked <- fit_cod(unlink_recruitment(pcodsem_tran))
+save(cod_tran_unlinked, file = "Models/cod_tran_unlinked.Rdata")
+
+cod_prey_unlinked <- fit_cod(unlink_recruitment(pcodsem_prey))
+save(cod_prey_unlinked, file = "Models/cod_prey_unlinked.Rdata")
+
+cod_hab_unlinked <- fit_cod(unlink_recruitment(pcodsem_hab))
+save(cod_hab_unlinked, file = "Models/cod_hab_unlinked.Rdata")
+
 
 # Load models ----
 # # * Arrowtooth ----
@@ -299,6 +363,10 @@ save(cod_sem_hab, file = "Models/cod_sem_hab.Rdata")
 # load("Models/atf_sem_tran.Rdata")
 # load("Models/atf_sem_prey.Rdata")
 # load("Models/atf_sem_hab.Rdata")
+# load("Models/atf_full_unlinked.Rdata")
+# load("Models/atf_tran_unlinked.Rdata")
+# load("Models/atf_prey_unlinked.Rdata")
+# load("Models/atf_hab_unlinked.Rdata")
 
 # * Northern rockfish ----
 # load("Models/nork_iid_mod.Rdata")
@@ -307,6 +375,10 @@ save(cod_sem_hab, file = "Models/cod_sem_hab.Rdata")
 # load("Models/nork_sem_tran.Rdata")
 # load("Models/nork_sem_prey.Rdata")
 # load("Models/nork_sem_hab.Rdata")
+# load("Models/nork_full_unlinked.Rdata")
+# load("Models/nork_tran_unlinked.Rdata")
+# load("Models/nork_prey_unlinked.Rdata")
+# load("Models/nork_hab_unlinked.Rdata")
 
 # * Pollock ----
 # load("Models/pk_iid_mod.Rdata")
@@ -314,7 +386,11 @@ save(cod_sem_hab, file = "Models/cod_sem_hab.Rdata")
 # load("Models/pk_full_mod.Rdata")
 # load("Models/pk_sem_tran.Rdata")
 # load("Models/pk_sem_prey.Rdata")
-# load("Modelspk_sem_hab.Rdata")
+# load("Models/pk_sem_hab.Rdata")
+# load("Models/pk_full_unlinked.Rdata")
+# load("Models/pk_tran_unlinked.Rdata")
+# load("Models/pk_prey_unlinked.Rdata")
+# load("Models/pk_hab_unlinked.Rdata")
 
 # * Pcod ----
 # load("Models/cod_iid_mod.Rdata")
@@ -323,34 +399,57 @@ save(cod_sem_hab, file = "Models/cod_sem_hab.Rdata")
 # load("Models/cod_sem_tran.Rdata")
 # load("Models/cod_sem_prey.Rdata")
 # load("Models/cod_sem_hab.Rdata")
+# load("Models/cod_full_unlinked.Rdata")
+# load("Models/cod_tran_unlinked.Rdata")
+# load("Models/cod_prey_unlinked.Rdata")
+# load("Models/cod_hab_unlinked.Rdata")
 
 
 # Summarize models ----
 # For each species, stack the coefficient tables of its six models and add the
 # AIC, recruitment SD (sigmaR), and change in sigmaR relative to the IID model.
 
+# Two AICs are reported, each only comparable among models of the same species:
+#   AIC:  marginal AIC of the assessment data and the covariates
+#   cAIC: conditional AIC. Use for the fit to historical data
+# AIC_unlinked is the AIC of the same SEM without its links to recruitment, and
+# link_AIC = AIC - AIC_unlinked. Below 0 means the links are supported.
+# Forecasts are tested directly in "Rceattle DSEM forecast skill.R".
+source("AIC functions.R")
+
 # Summarize one fitted model: one row per coefficient.
+# unlinked is the same model without links to recruitment.
 # iid_Rsd is sigmaR from the same species' IID model.
-summarize_model <- function(model, model_name, species, iid_Rsd) {
+summarize_model <- function(model, unlinked, model_name, species, iid_Rsd) {
   model_summary <- summary(model)
   Rsd <- model_summary$recruitment_sd$R_sd # recruitment SD (sigmaR)
+  conditional <- conditional_AIC(model)
 
   model_summary$coefficients %>%
     dplyr::mutate(Model = model_name,
                   Species = species,
                   AIC = AIC(model),
+                  AIC_unlinked = AIC(unlinked),
+                  link_AIC = AIC - AIC_unlinked,
+                  cAIC = conditional$cAIC,
+                  df = conditional$df,
+                  EDF = conditional$EDF,
+                  SEM_df = conditional$SEM_df,
                   Rec_sd = Rsd,
                   deltaRsd = iid_Rsd - Rsd) # > 0 means sigmaR dropped relative to IID
 }
 
 # Summarize all models for one species and save to a csv.
-# The first model in `models` must be the IID model.
-summarize_species <- function(models, species, file) {
+# The first model in `models` must be the IID model. `unlinked` has the same order.
+summarize_species <- function(models, unlinked, species, file) {
   iid_Rsd <- summary(models[[1]])$recruitment_sd$R_sd
+
+  names(unlinked) <- names(models)
 
   results <- list()
   for (model_name in names(models)) {
-    results[[model_name]] <- summarize_model(models[[model_name]], model_name, species, iid_Rsd)
+    results[[model_name]] <- summarize_model(models[[model_name]], unlinked[[model_name]],
+                                             model_name, species, iid_Rsd)
   }
   results <- dplyr::bind_rows(results)
 
@@ -366,6 +465,8 @@ results_ATF <- summarize_species(
                 "Transport"   = atf_sem_tran,
                 "Prey"        = atf_sem_prey,
                 "Habitat"     = atf_sem_hab),
+  unlinked = list(atf_iid_mod, atf_iid_mod, atf_full_unlinked,
+                  atf_tran_unlinked, atf_prey_unlinked, atf_hab_unlinked),
   species = "ATF",
   file = "Results/Initial_DSEM_atf.csv")
 
@@ -377,6 +478,8 @@ results_NORK <- summarize_species(
                 "Transport"   = nork_sem_tran,
                 "Prey"        = nork_sem_prey,
                 "Habitat"     = nork_sem_hab),
+  unlinked = list(nork_iid_mod, nork_iid_mod, nork_full_unlinked,
+                  nork_tran_unlinked, nork_prey_unlinked, nork_hab_unlinked),
   species = "NORK",
   file = "Results/Initial_DSEM_nork.csv")
 
@@ -388,6 +491,8 @@ results_pk <- summarize_species(
                 "Transport"   = pk_sem_tran,
                 "Prey"        = pk_sem_prey,
                 "Habitat"     = pk_sem_hab),
+  unlinked = list(pk_iid_mod, pk_iid_mod, pk_full_unlinked,
+                  pk_tran_unlinked, pk_prey_unlinked, pk_hab_unlinked),
   species = "Pollock",
   file = "Results/Initial_DSEM_pk.csv")
 
@@ -399,13 +504,27 @@ results_cod <- summarize_species(
                 "Transport"   = cod_sem_tran,
                 "Prey"        = cod_sem_prey,
                 "Habitat"     = cod_sem_hab),
+  unlinked = list(cod_iid_mod, cod_iid_mod, cod_full_unlinked,
+                  cod_tran_unlinked, cod_prey_unlinked, cod_hab_unlinked),
   species = "Cod",
   file = "Results/Initial_DSEM_cod.csv")
+
+# * Compare AIC among models ----
+# One row per model. The best model for each species has a delta of 0,
+# and the best supported links to recruitment have the lowest link_AIC.
+AIC_table <- bind_rows(results_ATF, results_NORK, results_pk, results_cod) %>%
+  distinct(Species, Model, AIC, AIC_unlinked, link_AIC, cAIC, df, EDF, SEM_df) %>%
+  group_by(Species) %>%
+  mutate(deltaAIC = AIC - min(AIC),
+         deltacAIC = cAIC - min(cAIC)) %>%
+  ungroup()
+write.csv(AIC_table, file = "Results/AIC_comparison.csv", row.names = FALSE)
 
 # Forecast skill ----
 # Moved to its own script: retrospective forecast skill, DSEM rule against
 # mean recruitment, for all 24 fits. It takes hours, so run it separately.
-#   source("Forecast skill.R")
+#   source("Rceattle DSEM forecast skill.R")
+forecast_skill <- read.csv("Results/forecast_skill.csv", check.names = FALSE)
 check <- forecast_skill %>% filter(`Forecast year` %in% c(1) & Object == "R") %>%
   mutate(RMSE_better = rmsse_dsem < rmsse_mean,
          MASE_better = mase_dsem < mase_mean) %>%
